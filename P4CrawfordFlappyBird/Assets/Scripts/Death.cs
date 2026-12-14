@@ -8,7 +8,7 @@ public class Death : MonoBehaviour
     private bool isDead = false;
     private Rigidbody2D rb2d;
 
-    [SerializeField] private float upforce = 5f;
+    private float upforce = 5f;
 
     // Start is called before the first frame update
     void Start()
