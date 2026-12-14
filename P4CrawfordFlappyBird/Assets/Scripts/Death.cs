@@ -6,11 +6,14 @@ public class Death : MonoBehaviour
 {
 
     private bool isDead = false;
-    private Rigidbody
+    private Rigidbody2D rb2d;
+
+    [SerializeField] private float upforce = 5f;
+
     // Start is called before the first frame update
     void Start()
     {
-        
+        rb2d = GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame
@@ -27,8 +30,8 @@ public class Death : MonoBehaviour
         }
         
     }
-    {
-    void OnCollisionEnter2D ()
+    
+     void OnCollisionEnter2D ()
     {
         isDead = true;
     }
