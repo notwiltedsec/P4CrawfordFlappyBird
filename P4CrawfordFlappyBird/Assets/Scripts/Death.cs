@@ -22,9 +22,12 @@ public class Death : MonoBehaviour
     {
         if (isDead == false)
         {
-            if (Input.GetMouseButtonDown(0))
+            // check if space or click is pressed, so the bird can like actually fly instead of just falling down like a sack of potatoes.
+            if (Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0))
             {
+                // reset the velocity to zero
                 rb2d.velocity = Vector2.zero;
+                // add force to the bird to make it fly up
                 rb2d.AddForce(new Vector2(0, upforce));
             }
         }
@@ -33,6 +36,11 @@ public class Death : MonoBehaviour
     
      void OnCollisionEnter2D ()
     {
+        // kill that fucking bird.
         isDead = true;
+        // That bird isn't going anywhere.
+        rb2d.velocity = Vector2.zero;
     }
 }
+
+// 
